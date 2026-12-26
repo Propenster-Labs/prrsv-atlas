@@ -5,6 +5,7 @@ import AtlasFooter from "@/components/AtlasFooter";
 import AtlasGoogleMap from "@/components/AtlasGoogleMap";
 import DatePickerPanel from "@/components/DatePickerPanel";
 import LineageBarChart from "@/components/LineageBarChart";
+import StateResolutionPie from "@/components/StateResolutionPie";
 import ThemeToggle from "@/components/ThemeToggle";
 import {
   getAtlasMeta,
@@ -167,12 +168,20 @@ export default function Page() {
               onJumpToMonth={handleJumpToMonth}
             />
 
-            <AtlasGoogleMap
-              windowData={resolved}
-              system={system}
-              selectedState={selectedState}
-              onSelectState={setSelectedState}
-            />
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-stretch">
+              <AtlasGoogleMap
+                windowData={resolved}
+                system={system}
+                selectedState={selectedState}
+                onSelectState={setSelectedState}
+              />
+
+              <StateResolutionPie
+                windowData={resolved}
+                selectedState={selectedState}
+                onSelectState={setSelectedState}
+              />
+            </div>
 
             <LineageBarChart
               windowData={resolved}
