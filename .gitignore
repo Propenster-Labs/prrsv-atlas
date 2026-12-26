@@ -1,0 +1,30 @@
+# Local DuckDB & pipeline caches (baked JSON in web/public/data/ IS committed for Cloudflare Pages)
+data/*.duckdb
+data/*.duckdb.bak
+data/*.duckdb.wal
+data/nextclade_dataset/
+data/raw/
+data/interim/
+vendor/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node / Next.js build outputs
+node_modules/
+.next/
+out/
+.wrangler/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Logs & OS artifacts
+*.log
+.DS_Store

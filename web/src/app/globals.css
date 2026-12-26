@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-atlas-accent: oklch(0.50 0.12 200);
+  --color-atlas-bar:    oklch(0.48 0.11 210);
+}
+
+:root {
+  color-scheme: light;
+  --surface-page: #edf1f6;
+  --surface-card: #f7f9fc;
+  --surface-subtle: #e5ebf3;
+  --surface-hover: #dfe7f1;
+  --border-default: #cfd8e4;
+  --border-strong: #b7c4d6;
+  --ink-primary: #141e2c;
+  --ink-secondary: #3b4b61;
+  --ink-muted: #5d6f87;
+}
+
+html.dark {
+  color-scheme: dark;
+  --surface-page: #090f1d;
+  --surface-card: #0f172a;
+  --surface-subtle: #162036;
+  --surface-hover: #1c2944;
+  --border-default: #1f2d47;
+  --border-strong: #324466;
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #8b9bb4;
+}
+
+body {
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+  @apply antialiased transition-colors duration-150;
+}
+
+.surface-card {
+  background-color: var(--surface-card);
+  border-color: var(--border-default);
+}
+
+.surface-subtle {
+  background-color: var(--surface-subtle);
+  border-color: var(--border-default);
+}
