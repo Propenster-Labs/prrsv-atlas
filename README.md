@@ -4,6 +4,9 @@
 
 Static Next.js 16 + Google Maps interactive atlas of real NCBI GenBank PRRSV-2 ORF5 sequences classified by both **Nextclade** (`community/isuvdl/mazeller/prrsv2/orf5/yimim2023`) and **PRRS-Loom** (`prrs-loom-rf`).
 
+<img width="1347" height="751" alt="Screenshot 2026-12-26 at 3 47 48 PM" src="https://github.com/user-attachments/assets/eb89f7f6-af2e-4452-815e-07b218fb9b74" />
+
+
 ## Data Summary
 
 Backed by `data/prrsv.duckdb` (**17,144** verified U.S. PRRSV-2 ORF5 sequences from live NCBI GenBank, including **1,699** extracted from U.S. complete/partial genomes; non-ORF5 and PRRSV-1 records filtered out):
