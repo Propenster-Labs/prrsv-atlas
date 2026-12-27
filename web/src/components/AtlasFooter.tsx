@@ -114,6 +114,38 @@ export default function AtlasFooter() {
           </article>
         ))}
       </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] pt-4 text-xs text-[var(--ink-muted)]">
+        <p>
+          Part of the genomic surveillance suite by{" "}
+          <a
+            href="https://propenster.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-teal-800 hover:underline dark:text-teal-300"
+          >
+            Propenster Labs ↗
+          </a>
+        </p>
+        <div className="flex items-center gap-4">
+          <a
+            href="https://propenster.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[var(--ink-primary)] hover:underline"
+          >
+            propenster.me
+          </a>
+          <a
+            href="https://github.com/propenster"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[var(--ink-primary)] hover:underline"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
     </footer>
   );
 }

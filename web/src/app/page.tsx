@@ -131,6 +131,15 @@ export default function Page() {
                 <span className="ml-1">dated GenBank seqs (2000+)</span>
               </span>
             )}
+            <a
+              href="https://propenster.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] shadow-xs transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            >
+              <span>Propenster Labs</span>
+              <span aria-hidden="true">↗</span>
+            </a>
             <ThemeToggle />
           </div>
         </div>
