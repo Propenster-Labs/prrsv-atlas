@@ -6,9 +6,9 @@ import "./globals.css";
 const GA_MEASUREMENT_ID = "G-7S5M73ZD3Z";
 
 export const metadata: Metadata = {
-  title: "PRRSV Atlas — Where PRRS lives in the U.S.",
+  title: "PRRSV Atlas — Where PRRS lives in the U.S. | Propenster Labs",
   description:
-    "Interactive U.S. atlas of real NCBI GenBank PRRSV-2 ORF5 sequences (2000–present), classified by Nextclade and PRRS-Loom.",
+    "Interactive U.S. atlas of public NCBI GenBank PRRSV-2 ORF5 sequences (2000–present), classified by Nextclade and PRRS-Loom.",
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('prrsv-atlas-theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`;

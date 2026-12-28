@@ -2,7 +2,10 @@
 
 **Where PRRS lives in the U.S. — 2000 till date.**
 
-Static Next.js 16 + Google Maps interactive atlas of real NCBI GenBank PRRSV-2 ORF5 sequences classified by both **Nextclade** (`community/isuvdl/mazeller/prrsv2/orf5/yimim2023`) and **PRRS-Loom** (`prrs-loom-rf`).
+Static Next.js 16 + Google Maps interactive atlas of real NCBI GenBank PRRSV-2 ORF5 sequences classified by both **Nextclade** (`community/isuvdl/mazeller/prrsv2/orf5/yimim2023`) and **PRRS-Loom** (`prrs-loom-rf`), built by [Propenster Labs](https://propenster.me/).
+
+- **Live App:** https://prrsv-atlas.propenster.me/
+- **Companion Tools:** [PRRSV Metadata Curator](https://prrsv-metadata-curator.propenster.me/) · [Swine Flu Atlas](https://flu.propenster.me/) · [SPMS](https://spms.propenster.me/)
 
 <img width="1347" height="751" alt="Screenshot 2026-12-26 at 3 47 48 PM" src="https://github.com/user-attachments/assets/eb89f7f6-af2e-4452-815e-07b218fb9b74" />
 
