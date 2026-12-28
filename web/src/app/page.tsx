@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import AtlasFooter from "@/components/AtlasFooter";
 import AtlasGoogleMap from "@/components/AtlasGoogleMap";
 import DatePickerPanel from "@/components/DatePickerPanel";
+import { ExternalLinkIcon } from "@/components/Icons";
 import LineageBarChart from "@/components/LineageBarChart";
 import StateResolutionPie from "@/components/StateResolutionPie";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -41,7 +42,11 @@ export default function Page() {
     const latestDataYear = meta?.latest_month
       ? Number(meta.latest_month.slice(0, 4))
       : MIN_YEAR;
-    return Math.max(MIN_YEAR, nowYear, Number.isNaN(latestDataYear) ? MIN_YEAR : latestDataYear);
+    return Math.max(
+      MIN_YEAR,
+      nowYear,
+      Number.isNaN(latestDataYear) ? MIN_YEAR : latestDataYear
+    );
   }, [meta?.latest_month]);
 
   useEffect(() => {
@@ -104,59 +109,51 @@ export default function Page() {
   return (
     <div className="min-h-screen">
       {/* Navigation bar */}
-      <nav className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--surface-card)]/95 backdrop-blur-xs">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--surface-card)]/95 backdrop-blur-xs">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-0.5">
-            <h1 className="text-lg font-bold tracking-tight text-[var(--ink-primary)] sm:text-xl">
+          <div className="flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3">
+            <h1 className="text-base font-semibold tracking-tight text-[var(--ink-primary)] sm:text-lg">
               PRRSV Atlas
             </h1>
             <span
               aria-hidden="true"
-              className="hidden h-4 w-px self-center bg-[var(--border-strong)] sm:inline-block"
+              className="hidden h-3.5 w-px self-center bg-[var(--border-strong)] sm:inline-block"
             />
-            <p className="text-sm font-medium text-[var(--ink-secondary)]">
+            <p className="text-xs text-[var(--ink-muted)] sm:text-sm">
               Where PRRS lives in the U.S. — 2000 till date
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            {meta && (
-              <span
-                title={`${meta.counts.db_total.toLocaleString()} total in DB (${meta.counts.missing_date.toLocaleString()} without collection date)`}
-                className="hidden rounded-full border border-[var(--border-default)] bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] md:inline-flex"
-              >
-                <span className="font-mono font-semibold text-[var(--ink-primary)]">
-                  {meta.counts.dated_total.toLocaleString()}
-                </span>
-                <span className="ml-1">dated GenBank seqs (2000+)</span>
-              </span>
-            )}
+          <div className="flex items-center gap-2">
             <a
-              href="https://propenster.me/"
+              href="https://prrsv-metadata-curator.propenster.me/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] shadow-xs transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
-              <span>Propenster Labs</span>
-              <span aria-hidden="true">↗</span>
+              <span>Metadata Curator</span>
+              <ExternalLinkIcon size={13} className="text-[var(--ink-muted)]" />
             </a>
             <ThemeToggle />
           </div>
         </div>
-      </nav>
+      </header>
 
       {/* Main content */}
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
         {error ? (
-          <div className="rounded-xl border border-red-600/30 bg-red-600/10 p-4 text-sm text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
+          <div className="rounded-xl border border-red-600/30 bg-red-600/10 p-6 text-sm text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
             Could not load baked atlas data ({error}). Run{" "}
             <code className="font-mono">make bake</code> to generate{" "}
             <code className="font-mono">web/public/data/*.json</code>.
           </div>
         ) : !meta || !months || !years || !resolved ? (
-          <div className="space-y-5">
+          <div className="space-y-6">
             <div className="surface-card h-24 animate-pulse rounded-xl border" />
-            <div className="surface-card h-[540px] animate-pulse rounded-xl border" />
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+              <div className="surface-card h-[540px] animate-pulse rounded-xl border" />
+              <div className="surface-card h-[540px] animate-pulse rounded-xl border" />
+            </div>
             <div className="surface-card h-72 animate-pulse rounded-xl border" />
           </div>
         ) : (
@@ -177,7 +174,7 @@ export default function Page() {
               onJumpToMonth={handleJumpToMonth}
             />
 
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-stretch">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-stretch">
               <AtlasGoogleMap
                 windowData={resolved}
                 system={system}

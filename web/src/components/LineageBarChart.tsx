@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { CloseIcon, StatusDotIcon } from "@/components/Icons";
 import { getLineageSeries } from "@/lib/data";
 import { STATE_COORDS } from "@/lib/stateCoords";
 import type {
@@ -53,7 +54,9 @@ export default function LineageBarChart({
   );
 
   const visibleLimit =
-    system === "prrs_loom" && !showAllVariants ? TOP_PRRS_LOOM_DEFAULT : items.length;
+    system === "prrs_loom" && !showAllVariants
+      ? TOP_PRRS_LOOM_DEFAULT
+      : items.length;
   const visibleItems = items.slice(0, visibleLimit);
   const hiddenCount = Math.max(0, items.length - visibleItems.length);
   const hiddenSeqSum = useMemo(
@@ -73,22 +76,25 @@ export default function LineageBarChart({
   const systemLabel =
     system === "nextclade" ? "Nextclade lineages" : "PRRS-Loom variants";
 
+  const topItem = items[0] ?? null;
+
   return (
     <section
       aria-label="PRRSV lineage distribution chart"
-      className="surface-card rounded-xl border p-5 shadow-xs space-y-4"
+      className="surface-card rounded-xl border p-4 sm:p-6 space-y-4"
     >
       {/* Header row */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--ink-secondary)]">
+            <h2 className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
               {system === "nextclade"
                 ? "PRRSV-2 Lineages"
                 : "PRRS-Loom Variants"}
             </h2>
             {stateName ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-700/25 bg-teal-700/10 px-2.5 py-0.5 text-xs font-medium text-teal-900 dark:border-teal-400/30 dark:bg-teal-400/15 dark:text-teal-200">
+              <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-teal-700/10 px-2 py-0.5 text-xs font-medium text-teal-900 dark:bg-teal-400/15 dark:text-teal-200">
+                <StatusDotIcon variant="solid" size={8} />
                 <span>
                   {stateName} ({selectedState})
                 </span>
@@ -96,14 +102,14 @@ export default function LineageBarChart({
                   type="button"
                   onClick={onClearState}
                   aria-label="Clear state filter"
-                  className="ml-0.5 text-teal-800/70 hover:text-teal-950 dark:text-teal-200/70 dark:hover:text-white cursor-pointer"
+                  className="ml-0.5 inline-flex items-center text-teal-800/80 hover:text-teal-950 dark:text-teal-200/80 dark:hover:text-white cursor-pointer"
                 >
-                  ×
+                  <CloseIcon size={12} />
                 </button>
               </span>
             ) : (
-              <span className="rounded-full border border-[var(--border-default)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-secondary)]">
-                All records
+              <span className="inline-flex items-center rounded-[4px] bg-[var(--surface-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--ink-secondary)]">
+                All U.S. records
               </span>
             )}
           </div>
@@ -113,11 +119,11 @@ export default function LineageBarChart({
               {windowData.label}
             </span>{" "}
             ·{" "}
-            <span className="font-mono font-medium text-[var(--ink-primary)]">
+            <span className="font-mono font-medium text-[var(--ink-primary)] tabular-nums">
               {total.toLocaleString()}
             </span>{" "}
             sequence{total === 1 ? "" : "s"} across{" "}
-            <span className="font-mono">{items.length}</span>{" "}
+            <span className="font-mono tabular-nums">{items.length}</span>{" "}
             {system === "nextclade"
               ? items.length === 1
                 ? "lineage"
@@ -128,53 +134,36 @@ export default function LineageBarChart({
             {!selectedState && total > 0 && (
               <>
                 {" "}
-                —{" "}
-                <span className="font-mono">
+                (
+                <span className="font-mono tabular-nums">
                   {windowData.stateResolved.toLocaleString()}
                 </span>{" "}
-                U.S. state-resolved
+                state-resolved
                 {windowData.usNoState > 0 && (
                   <>
                     ,{" "}
-                    <span className="font-mono">
+                    <span className="font-mono tabular-nums">
                       {windowData.usNoState.toLocaleString()}
                     </span>{" "}
-                    U.S. (no state)
+                    state unspecified
                   </>
                 )}
-                {windowData.countryUnknown > 0 && (
-                  <>
-                    ,{" "}
-                    <span className="font-mono">
-                      {windowData.countryUnknown.toLocaleString()}
-                    </span>{" "}
-                    country unspecified
-                  </>
-                )}
-                {windowData.nonUs > 0 && (
-                  <>
-                    ,{" "}
-                    <span className="font-mono">
-                      {windowData.nonUs.toLocaleString()}
-                    </span>{" "}
-                    non-U.S.
-                  </>
-                )}
+                )
               </>
             )}
           </p>
         </div>
 
-        {/* Classifier toggle */}
+        {/* Concentric segmented classifier toggle: 8px outer, 4px pad, 4px inner */}
         <div
           role="group"
           aria-label="Classification system"
-          className="inline-flex rounded-lg border border-[var(--border-default)] bg-[var(--surface-subtle)] p-0.5 text-xs shrink-0"
+          className="inline-flex h-8 w-fit self-start items-center rounded-lg border border-[var(--border-default)] bg-[var(--surface-subtle)] p-1 text-xs shrink-0"
         >
           <button
             type="button"
             onClick={() => onSystemChange("nextclade")}
-            className={`rounded-md px-2.5 py-1 font-medium transition cursor-pointer ${
+            className={`h-6 rounded-[4px] px-2.5 font-medium transition cursor-pointer ${
               system === "nextclade"
                 ? "bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs"
                 : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
@@ -185,7 +174,7 @@ export default function LineageBarChart({
           <button
             type="button"
             onClick={() => onSystemChange("prrs_loom")}
-            className={`rounded-md px-2.5 py-1 font-medium transition cursor-pointer ${
+            className={`h-6 rounded-[4px] px-2.5 font-medium transition cursor-pointer ${
               system === "prrs_loom"
                 ? "bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs"
                 : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
@@ -198,7 +187,7 @@ export default function LineageBarChart({
 
       {/* Empty state */}
       {total === 0 ? (
-        <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)]/60 px-5 py-10 text-center space-y-2.5">
+        <div className="border-t border-[var(--border-default)] py-10 text-center space-y-3">
           <p className="text-sm font-medium text-[var(--ink-primary)]">
             0 sequences in {windowData.label}
             {stateName ? ` for ${stateName}` : ""}
@@ -213,7 +202,7 @@ export default function LineageBarChart({
               <button
                 type="button"
                 onClick={onClearState}
-                className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] shadow-xs hover:bg-[var(--surface-hover)] cursor-pointer"
+                className="inline-flex h-8 items-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] cursor-pointer"
               >
                 Show all records
               </button>
@@ -222,17 +211,17 @@ export default function LineageBarChart({
               <button
                 type="button"
                 onClick={onJumpToLatest}
-                className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] shadow-xs hover:bg-[var(--surface-hover)] cursor-pointer"
+                className="inline-flex h-8 items-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] cursor-pointer"
               >
-                Jump to latest populated month ({meta.latest_month})
+                Jump to latest month ({meta.latest_month})
               </button>
             )}
           </div>
         </div>
       ) : (
-        <div className="space-y-2">
-          {/* Interactive hover detail strip */}
-          <div className="flex min-h-[28px] flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--surface-subtle)]/70 px-3 py-1 text-xs">
+        <div className="space-y-3">
+          {/* Hairline-divided readout strip (no nested bordered box) */}
+          <div className="flex min-h-[28px] flex-wrap items-center justify-between gap-2 border-y border-[var(--border-default)] py-2 text-xs">
             {hovered ? (
               <>
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
@@ -240,16 +229,18 @@ export default function LineageBarChart({
                     {hovered.lineage}
                   </span>
                   <span className="text-[var(--ink-secondary)]">
-                    <strong className="font-mono text-[var(--ink-primary)]">
+                    <strong className="font-mono text-[var(--ink-primary)] tabular-nums">
                       {hovered.count.toLocaleString()}
                     </strong>{" "}
                     sequence{hovered.count === 1 ? "" : "s"}
                   </span>
-                  <span className="text-[var(--ink-muted)]">·</span>
-                  <span className="font-mono font-medium text-teal-800 dark:text-teal-300">
+                  <span aria-hidden="true" className="text-[var(--border-strong)]">
+                    ·
+                  </span>
+                  <span className="font-mono font-semibold text-teal-800 dark:text-teal-300 tabular-nums">
                     {hovered.share.toFixed(1)}%
                   </span>
-                  <span className="text-[var(--ink-muted)]">
+                  <span className="text-[var(--ink-muted)] tabular-nums">
                     of {total.toLocaleString()}
                   </span>
                 </div>
@@ -262,10 +253,28 @@ export default function LineageBarChart({
                 )}
               </>
             ) : (
-              <span className="text-[var(--ink-muted)]">
-                Hover any bar to inspect exact count and percentage share of{" "}
-                {systemLabel}.
-              </span>
+              <div className="flex w-full flex-wrap items-center justify-between gap-2 text-[var(--ink-muted)]">
+                <span>
+                  {topItem ? (
+                    <>
+                      Leading {system === "nextclade" ? "lineage" : "variant"}:{" "}
+                      <span className="font-mono font-semibold text-[var(--ink-primary)]">
+                        {topItem.lineage}
+                      </span>{" "}
+                      (
+                      <span className="font-mono text-teal-800 dark:text-teal-300 tabular-nums">
+                        {topItem.share.toFixed(1)}%
+                      </span>
+                      )
+                    </>
+                  ) : (
+                    `Inspecting ${systemLabel}`
+                  )}
+                </span>
+                <span className="hidden sm:inline">
+                  Hover any bar for exact count and share
+                </span>
+              </div>
             )}
           </div>
 
@@ -273,7 +282,7 @@ export default function LineageBarChart({
           <div
             role="list"
             aria-label={`${systemLabel} bar chart`}
-            className="space-y-1.5 pt-1"
+            className="space-y-1"
           >
             {visibleItems.map((d) => {
               const pctOfMax = Math.max(
@@ -296,26 +305,26 @@ export default function LineageBarChart({
                   onFocus={() => setHovered(d)}
                   onBlur={() => setHovered(null)}
                   tabIndex={0}
-                  className={`group grid grid-cols-[minmax(125px,215px)_minmax(0,1fr)_96px] items-center gap-3 rounded-md px-2 py-1 transition outline-none focus-visible:ring-2 focus-visible:ring-teal-600/50 ${
+                  className={`group grid grid-cols-[74px_minmax(0,1fr)_86px] sm:grid-cols-[minmax(120px,180px)_minmax(0,1fr)_104px] items-center gap-2.5 sm:gap-3 rounded-[4px] px-1.5 sm:px-2 py-1.5 transition outline-none focus-visible:ring-2 focus-visible:ring-teal-700/50 ${
                     isActive
                       ? "bg-[var(--surface-hover)]"
-                      : "hover:bg-[var(--surface-subtle)]/80"
+                      : "hover:bg-[var(--surface-hover)]"
                   }`}
                 >
                   <span
                     title={d.lineage}
                     className={`truncate font-mono text-xs ${
                       muted
-                        ? "text-[var(--ink-muted)]"
+                        ? "italic text-[var(--ink-muted)]"
                         : "font-medium text-[var(--ink-primary)]"
                     }`}
                   >
                     {d.lineage}
                   </span>
 
-                  <div className="h-5 w-full overflow-hidden rounded bg-[var(--surface-subtle)]">
+                  <div className="h-4 w-full overflow-hidden rounded-[3px] bg-[var(--surface-subtle)]">
                     <div
-                      className={`h-full rounded transition-all duration-300 ${
+                      className={`h-full rounded-[3px] transition-all duration-300 ${
                         muted
                           ? "bg-slate-400/80 dark:bg-slate-500/80"
                           : isActive
@@ -330,7 +339,7 @@ export default function LineageBarChart({
                     <span className="font-semibold text-[var(--ink-primary)]">
                       {d.count.toLocaleString()}
                     </span>
-                    <span className="w-[44px] text-right text-[11px] text-[var(--ink-muted)]">
+                    <span className="w-[40px] sm:w-[44px] text-right text-[11px] text-[var(--ink-muted)]">
                       {d.share.toFixed(1)}%
                     </span>
                   </div>
@@ -342,7 +351,7 @@ export default function LineageBarChart({
           {/* Expand / collapse for long PRRS-Loom tails */}
           {system === "prrs_loom" && items.length > TOP_PRRS_LOOM_DEFAULT && (
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] pt-3 text-xs">
-              <span className="text-[var(--ink-muted)]">
+              <span className="text-[var(--ink-muted)] tabular-nums">
                 {hiddenCount > 0 ? (
                   <>
                     Showing top {visibleItems.length} of {items.length} variants
@@ -356,7 +365,7 @@ export default function LineageBarChart({
               <button
                 type="button"
                 onClick={() => setShowAllVariants((v) => !v)}
-                className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-subtle)] px-2.5 py-1 font-medium text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] cursor-pointer"
+                className="inline-flex h-8 items-center rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-3 font-medium text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] cursor-pointer"
               >
                 {showAllVariants
                   ? `Show top ${TOP_PRRS_LOOM_DEFAULT}`

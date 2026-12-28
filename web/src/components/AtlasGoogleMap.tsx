@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CloseIcon, ResetIcon } from "@/components/Icons";
 import { useTheme } from "@/components/ThemeProvider";
 import { getTopLineageForState } from "@/lib/data";
 import { STATE_COORDS } from "@/lib/stateCoords";
@@ -85,7 +86,7 @@ function buildCountBadgeIcon(opts: {
   const height = 16;
 
   let fill = isDark ? "#0f172a" : "#ffffff";
-  let fillOpacity = isDark ? "0.88" : "0.90";
+  let fillOpacity = isDark ? "0.90" : "0.92";
   let stroke = isDark ? "#64748b" : "#94a3b8";
   let strokeWidth = 0.85;
   let textColor = isDark ? "#f1f5f9" : "#0f172a";
@@ -216,7 +217,6 @@ export default function AtlasGoogleMap({
     [windowData.states]
   );
 
-  // Ref holds latest styling inputs so map.data.setStyle stays fresh without re-binding listeners
   const styleStateRef = useRef({
     states: windowData.states,
     maxStateCount,
@@ -232,7 +232,6 @@ export default function AtlasGoogleMap({
     isDark,
   };
 
-  // Initialize Google Map once
   useEffect(() => {
     if (!apiKey || !containerRef.current) return;
     let cancelled = false;
@@ -303,7 +302,6 @@ export default function AtlasGoogleMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [apiKey]);
 
-  // Load US state GeoJSON boundaries onto map.data once ready
   useEffect(() => {
     if (status !== "ready" || !mapRef.current || geoLoadedRef.current) return;
     const ctrl = new AbortController();
@@ -324,7 +322,6 @@ export default function AtlasGoogleMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 
-  // Sync map theme when light/dark toggles
   useEffect(() => {
     if (mapRef.current) {
       mapRef.current.setOptions({
@@ -398,14 +395,12 @@ export default function AtlasGoogleMap({
     });
   };
 
-  // Update GeoJSON polygon styles whenever window, selection, hover, or theme changes
   useEffect(() => {
     if (status !== "ready" || !mapRef.current) return;
     applyDataStyle();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [windowData.states, maxStateCount, selectedState, hoveredCode, isDark, status]);
 
-  // Render crisp bottom-right sequence count tags inside each state with count > 0
   useEffect(() => {
     if (status !== "ready" || !mapRef.current || !window.google?.maps) return;
     const maps = window.google.maps;
@@ -475,78 +470,96 @@ export default function AtlasGoogleMap({
   if (!apiKey || status === "error") {
     const isMissing = !apiKey || errorMsg === "missing_key";
     return (
-      <div className="surface-card rounded-xl border p-5 space-y-3">
+      <section className="surface-card min-w-0 rounded-xl border p-4 sm:p-6 space-y-3">
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
+          <h2 className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
             {isMissing
               ? "Google Maps API key not configured"
               : "Google Maps could not initialize"}
-          </h3>
+          </h2>
           <p className="text-xs text-[var(--ink-secondary)]">
             {isMissing
               ? "Add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to .env (or your hosting environment variables) and rebuild."
               : errorMsg}
           </p>
         </div>
-        <pre className="overflow-x-auto rounded-lg border border-[var(--border-default)] bg-[var(--surface-subtle)] p-3 font-mono text-xs text-[var(--ink-primary)]">
+        <pre className="overflow-x-auto whitespace-pre-wrap break-all rounded-lg border border-[var(--border-default)] bg-[var(--surface-subtle)] p-3 font-mono text-xs text-[var(--ink-primary)]">
           {`NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=YOUR_API_KEY`}
         </pre>
-      </div>
+      </section>
     );
   }
 
   return (
-    <section aria-label="U.S. PRRSV sequence map" className="space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--ink-secondary)]">
+    <section
+      aria-label="U.S. PRRSV sequence map"
+      className="surface-card flex min-w-0 flex-col rounded-xl border p-4 sm:p-6 space-y-4"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-1">
+          <h2 className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
             U.S. Sequence Distribution
           </h2>
-          <span className="text-xs text-[var(--ink-muted)]">
-            {windowData.stateResolved.toLocaleString()} state-resolved sequence
-            {windowData.stateResolved === 1 ? "" : "s"} across{" "}
-            {activeStatesCount} state{activeStatesCount === 1 ? "" : "s"}
+          <p className="text-xs text-[var(--ink-muted)]">
+            <span className="font-mono font-medium text-[var(--ink-primary)] tabular-nums">
+              {windowData.stateResolved.toLocaleString()}
+            </span>{" "}
+            state-resolved sequence{windowData.stateResolved === 1 ? "" : "s"}{" "}
+            across{" "}
+            <span className="font-mono font-medium text-[var(--ink-primary)] tabular-nums">
+              {activeStatesCount}
+            </span>{" "}
+            state{activeStatesCount === 1 ? "" : "s"}
             {windowData.usNoState > 0 && (
               <>
                 {" "}
-                · {windowData.usNoState.toLocaleString()} U.S. (state
-                unspecified in GenBank)
+                ·{" "}
+                <span className="font-mono tabular-nums">
+                  {windowData.usNoState.toLocaleString()}
+                </span>{" "}
+                U.S. (state unspecified)
               </>
             )}
-          </span>
+          </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs">
+        <div className="flex items-center gap-2 text-xs shrink-0">
           {selectedState && (
             <button
               type="button"
               onClick={() => onSelectState(null)}
-              className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 py-1 font-medium text-teal-800 shadow-xs transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] dark:text-teal-300 cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-teal-700/30 bg-teal-700/10 px-2.5 font-medium text-teal-900 transition hover:bg-teal-700/15 dark:border-teal-400/30 dark:bg-teal-400/15 dark:text-teal-200 cursor-pointer"
             >
-              Clear {STATE_COORDS[selectedState]?.name ?? selectedState}
+              <span>{STATE_COORDS[selectedState]?.name ?? selectedState}</span>
+              <CloseIcon size={12} />
             </button>
           )}
           <button
             type="button"
             onClick={handleResetView}
-            className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 py-1 font-medium text-[var(--ink-secondary)] shadow-xs transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink-primary)] cursor-pointer"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 font-medium text-[var(--ink-secondary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] cursor-pointer"
           >
-            Reset U.S. view
+            <ResetIcon size={13} className="text-[var(--ink-muted)]" />
+            <span>Reset view</span>
           </button>
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] shadow-xs">
-        <div ref={containerRef} className="h-[520px] w-full sm:h-[580px]" />
+      {/* Map canvas (concentric 8px inner radius inside 12px outer card) */}
+      <div className="relative flex-1 overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--surface-subtle)]">
+        <div
+          ref={containerRef}
+          className="h-[380px] w-full sm:h-[520px] lg:h-full lg:min-h-[540px]"
+        />
 
         {status === "idle" && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[var(--surface-card)]/80 text-xs text-[var(--ink-muted)]">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[var(--surface-card)]/85 text-xs text-[var(--ink-muted)]">
             Loading Google Map…
           </div>
         )}
 
         {status === "ready" && windowData.stateResolved === 0 && (
-          <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] shadow-sm backdrop-blur-xs">
+          <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)]/95 px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] shadow-sm backdrop-blur-xs">
             No U.S. state-resolved GenBank sequences for {windowData.label}
           </div>
         )}
@@ -560,7 +573,7 @@ export default function AtlasGoogleMap({
                   ({activeStateInfo.code})
                 </span>
               </span>
-              <span className="font-mono font-semibold text-teal-800 dark:text-teal-300">
+              <span className="font-mono font-semibold text-teal-800 dark:text-teal-300 tabular-nums">
                 {activeStateInfo.count.toLocaleString()} seq
               </span>
             </div>
@@ -568,9 +581,12 @@ export default function AtlasGoogleMap({
               <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[var(--ink-secondary)]">
                 <span>
                   Share of mapped:{" "}
-                  <strong className="font-mono text-[var(--ink-primary)]">
+                  <strong className="font-mono text-[var(--ink-primary)] tabular-nums">
                     {windowData.stateResolved > 0
-                      ? ((activeStateInfo.count / windowData.stateResolved) * 100).toFixed(1)
+                      ? (
+                          (activeStateInfo.count / windowData.stateResolved) *
+                          100
+                        ).toFixed(1)
                       : "0.0"}
                     %
                   </strong>
@@ -581,7 +597,7 @@ export default function AtlasGoogleMap({
                     <strong className="font-mono text-[var(--ink-primary)]">
                       {activeStateInfo.topLineage}
                     </strong>{" "}
-                    <span className="text-[var(--ink-muted)]">
+                    <span className="font-mono text-[var(--ink-muted)] tabular-nums">
                       ({activeStateInfo.topLineageShare.toFixed(0)}%)
                     </span>
                   </span>
@@ -596,21 +612,21 @@ export default function AtlasGoogleMap({
         )}
       </div>
 
+      {/* Footer note & density scale */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
         <p>
-          Numbers in the bottom-right interior of each state show its NCBI
-          GenBank sequence count. Click any state to filter the lineage chart
-          below; click again to return to All sequences.
+          Bottom-right state counts reflect GenBank records with a U.S. state.
+          Click any state to filter the lineage chart below.
         </p>
         <div className="flex items-center gap-2 shrink-0">
           <span>Lower</span>
           <span
             aria-hidden="true"
-            className="inline-block h-2.5 w-16 rounded-full border border-[var(--border-default)]"
+            className="inline-block h-2 w-16 rounded-[3px] border border-[var(--border-default)]"
             style={{
               background: isDark
-                ? "linear-gradient(90deg, rgba(45,212,191,0.08), rgba(45,212,191,0.42))"
-                : "linear-gradient(90deg, rgba(15,118,110,0.07), rgba(15,118,110,0.34))",
+                ? "linear-gradient(90deg, rgba(45,212,191,0.10), rgba(45,212,191,0.45))"
+                : "linear-gradient(90deg, rgba(15,118,110,0.08), rgba(15,118,110,0.36))",
             }}
           />
           <span>Higher</span>

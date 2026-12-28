@@ -8,25 +8,25 @@
 
 :root {
   color-scheme: light;
-  --surface-page: #edf1f6;
-  --surface-card: #f7f9fc;
-  --surface-subtle: #e5ebf3;
-  --surface-hover: #dfe7f1;
-  --border-default: #cfd8e4;
-  --border-strong: #b7c4d6;
-  --ink-primary: #141e2c;
-  --ink-secondary: #3b4b61;
-  --ink-muted: #5d6f87;
+  --surface-page: #f1f4f8;
+  --surface-card: #ffffff;
+  --surface-subtle: #e9eef4;
+  --surface-hover: #f4f7fa;
+  --border-default: #d7dfe9;
+  --border-strong: #b8c4d4;
+  --ink-primary: #111827;
+  --ink-secondary: #374151;
+  --ink-muted: #5b697b;
 }
 
 html.dark {
   color-scheme: dark;
-  --surface-page: #090f1d;
-  --surface-card: #0f172a;
-  --surface-subtle: #162036;
-  --surface-hover: #1c2944;
-  --border-default: #1f2d47;
-  --border-strong: #324466;
+  --surface-page: #0a0f1a;
+  --surface-card: #111827;
+  --surface-subtle: #192234;
+  --surface-hover: #1d293f;
+  --border-default: #223049;
+  --border-strong: #334768;
   --ink-primary: #f1f5f9;
   --ink-secondary: #cbd5e1;
   --ink-muted: #8b9bb4;
@@ -41,6 +41,11 @@ body {
 .surface-card {
   background-color: var(--surface-card);
   border-color: var(--border-default);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+html.dark .surface-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
 }
 
 .surface-subtle {
