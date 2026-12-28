@@ -165,7 +165,7 @@ export default function AtlasFooter() {
             <ExternalLinkIcon size={11} />
           </a>
           <a
-            href="https://github.com/propenster/prrsv-atlas"
+            href="https://github.com/propenster-labs/prrsv-atlas"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] hover:underline"
